@@ -50,7 +50,10 @@ deliberately not vendor/backports repos):
 
 - **Caddy 2.6.2** — TLS termination and routing, `/etc/caddy/Caddyfile`,
   auto-HTTPS via Let's Encrypt. This is the only hand-edited shared file;
-  each app contributes one vhost block.
+  each app contributes one vhost block. The file opens with a global
+  options block that moves Caddy's admin API onto a unix socket
+  (`/run/caddy/admin.sock`, mode 700 dir); leave it at the top and put your
+  vhost below it. Never point anything at `localhost:2019` — it is gone.
 - **Postgres 17** — localhost-only.
 
 **Port registry**: there is no separate registry — the Caddyfile is it. Before

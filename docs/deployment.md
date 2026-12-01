@@ -285,6 +285,35 @@ Day-to-day: `sudo fail2ban-client status sshd`, and `sudo grep -i error
 are not written to `/etc/ufw/user.rules`, and fail2ban re-applies active ones
 from its sqlite database on start, so reboots do not accumulate stale rules.
 
+### 3.6 Caddy admin API on a unix socket
+
+Added 2026-12-01. By default Caddy serves its admin API, with no
+authentication, on `127.0.0.1:2019`. Every app on the box can reach loopback
+TCP (they must, for Postgres), so a compromised app could have rewritten the
+whole Caddy config and hijacked every site — defeating the per-app isolation.
+The admin API now lives on a unix socket only the `caddy` user can reach.
+
+At the top of `/etc/caddy/Caddyfile`:
+
+```
+{
+	admin unix//run/caddy/admin.sock
+}
+```
+
+and a drop-in `/etc/systemd/system/caddy.service.d/admin-socket.conf` so the
+socket's directory exists and is closed to other users:
+
+```ini
+[Service]
+RuntimeDirectory=caddy
+RuntimeDirectoryMode=0700
+```
+
+`systemctl reload caddy` still works: `caddy reload` reads the admin address
+from the Caddyfile. Changing the admin address itself needs a `restart`, not a
+`reload`. Verify with `curl http://127.0.0.1:2019/config/` (must be refused).
+
 ---
 
 ## 4. The container build (alternative path)
