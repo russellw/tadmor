@@ -151,7 +151,7 @@ func clearSessionCookie(w http.ResponseWriter, r *http.Request) {
 }
 
 // requestIsHTTPS reports whether the client connection is HTTPS, either
-// directly or via the reverse proxy (Caddy sets X-Forwarded-Proto).
+// directly or via the reverse proxy (which sets X-Forwarded-Proto).
 func requestIsHTTPS(r *http.Request) bool {
 	return r.TLS != nil || r.Header.Get("X-Forwarded-Proto") == "https"
 }

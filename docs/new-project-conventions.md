@@ -3,8 +3,7 @@
 This document is self-contained and meant to be **copied into the repo of any
 new project**, so that a Claude Code session working there starts with the
 technology choices, dependency policies, and hard-won findings from the tadmor
-project instead of re-deriving (or worse, contradicting) them. Its companion is
-`belunaro-app-deployment.md`, which covers hosting; copy both.
+project instead of re-deriving (or worse, contradicting) them.
 
 The canonical copies live in the tadmor repo under `docs/`; if a policy
 changes, update it there and re-copy.
@@ -37,8 +36,9 @@ branches, no PR workflow.
 
 **Hosting:** fixed-price only — the bill must be bounded by construction.
 Hyperscalers (GCP/AWS/Azure) are categorically refused, including their
-"serverless" tiers. Apps deploy to the shared belunaro VPS; see
-`belunaro-app-deployment.md`.
+"serverless" tiers. There is currently no shared server: the belunaro VPS was
+shut down in December 2026, and projects live only as GitHub repositories
+unless the user decides otherwise.
 
 ---
 
@@ -303,7 +303,7 @@ migration.
 - **Pin test data to seeded reference data** (tadmor lesson: date-dependent
   tests must pin dates inside the seeded accounting period, or they rot).
 - **Makefile as the single entry point** for every dev task (`build`, `run`,
-  `test`, `vet`, `fmt`, `web-*`, `e2e*`, `deploy`), with `## ` help comments
+  `test`, `vet`, `fmt`, `web-*`, `e2e*`), with `## ` help comments
   and a `help` default target. Front-end targets go through
   `corepack pnpm ...` so the pin is always honored.
 - **E2E cleanup:** if the app has no hard-delete, give Playwright a
@@ -333,9 +333,6 @@ pinned, and reviewable in-repo. See docs/new-project-conventions.md for the
 full policy (backend: stdlib first, only jackc/pgx/v5 and golang.org/x/*
 permitted, vendored, hermetic builds; frontend: hardened pnpm + vendored
 shadcn source; new dependencies need a conversation first).
-
-Deployment:
-Deploys to the belunaro VPS; see docs/belunaro-app-deployment.md.
 
 Version control:
 Commit directly to the default branch. Do not create feature branches.

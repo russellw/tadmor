@@ -17,7 +17,6 @@ e2e/               browser-driven UI tests (Playwright; see docs/e2e-testing.md)
 spec/              stack-neutral specification of the API and business rules
 conformance/       black-box, stdlib-only test suite for any implementation of spec/
 tools/             dependencies.py writes dependencies.json; measure.py reports metrics from it (docs/counterpart-metrics.md)
-deploy/            deployment assets for the fixed-price VPS
 docs/              architecture, deployment, and development docs
 vendor/            all third-party Go source, committed and reviewable
 ```
@@ -25,7 +24,7 @@ vendor/            all third-party Go source, committed and reviewable
 ## Prerequisites
 
 - **Go 1.25.11** (pinned in `go.mod` via the `toolchain` directive)
-- **Postgres 16 or 17** reachable via `DATABASE_URL` (the deployment box runs Debian 13's Postgres 17; the suite passes on both)
+- **Postgres 16 or 17** reachable via `DATABASE_URL` (the suite passes on both)
 
 ## Configuration
 
@@ -92,12 +91,10 @@ compared. `make conformance` runs the black-box suite in
 
 The server is self-contained: the Go binary embeds the built SPA and the schema
 migrations and serves the API, so the deployable artifact is a single static
-binary (a container build also exists; see the repo-root `Dockerfile`). The demo
-runs at https://tadmor.belunaro.com on a fixed-price VPS behind Caddy —
-`make deploy` redeploys it; see [`docs/deployment.md`](docs/deployment.md) for
-the full setup. A guest account (`guest@demo` / `guest123`, non-admin) is open
-for anyone who wants to poke around the demo — edit freely, the database is
-reseeded nightly.
+binary (a container build also exists; see the repo-root `Dockerfile`). There is
+no hosted instance: the public demo was retired in December 2026 and the project
+now lives only in this repository. See [`docs/deployment.md`](docs/deployment.md)
+for what a deployment needs.
 
 ## Dependency / supply-chain policy
 

@@ -3,10 +3,11 @@
 What's still to do, as of 2026-07-09. The core loop is in place — master data,
 GL with P&L / balance sheet / cash flow / trial balance / ledgers / aging /
 inventory valuation, invoices, bills, credit notes, payments, sales and purchase orders
-with partial fulfilment, stock movements with GRNI, auth + roles — and the demo
-is live at https://tadmor.belunaro.com with a nightly reseed. The items below
-are what's known to be missing, gathered from the docs' "status and next step"
-sections, deferred decisions, and a gap review against the project goal.
+with partial fulfilment, stock movements with GRNI, auth + roles — and a public
+demo ran from 2026-07 until the belunaro server was shut down in 2026-12 (the
+project now lives only on GitHub). The items below are what's known to be
+missing, gathered from the docs' "status and next step" sections, deferred
+decisions, and a gap review against the project goal.
 
 ## Explicitly documented next steps
 
@@ -26,18 +27,15 @@ sections, deferred decisions, and a gap review against the project goal.
 
 ## Deliberately deferred decisions worth revisiting
 
-- **Dockerfile base-image pinning** (`docs/deployment.md` §4.1) — deferred
-  with reasoning recorded; revisit if the container path ever becomes the real
-  deployment route (the VPS uses the static binary, so low priority).
-- **belunaro.com mail records** — the old OVH MX/SPF records were kept "for
-  now" when DNS moved; keep, replace, or drop mail on the domain is still
-  undecided.
+- **Dockerfile base-image pinning** (`docs/deployment.md` §3.1) — deferred
+  with reasoning recorded; revisit if the container path ever becomes a real
+  deployment route.
 - ~~**`-adduser` only creates admins**~~ — done 2026-07-10: `-adduser` gained
   an `-admin` flag (defaults to true, preserving the bootstrap behavior);
   `-admin=false` provisions an ordinary login, and `UpsertUser` now carries the
   flag through (resetting an existing user's admin status to match on conflict).
   This replaces the hand-rolled SQL upsert the demo's `guest@demo` account
-  needed; `docs/deployment.md` §2.1 documents the guest-account invocation.
+  needed; `docs/deployment.md` §2 documents the invocation.
 
 ## Functional gaps toward "comprehensive business management"
 
@@ -101,8 +99,7 @@ sections, deferred decisions, and a gap review against the project goal.
   download endpoint and attaches it; with no mailer configured it returns 501.
   Turning it on in production is now a single config flip (`SMTP_ADDR`,
   `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`); the one remaining follow-up is the
-  belunaro.com mail records (SPF/DKIM) the deferred mail-records decision
-  covers. Front-end button done 2026-07-09: an Email button on each of the six
+  sending domain's mail records (SPF/DKIM), wherever it is next deployed. Front-end button done 2026-07-09: an Email button on each of the six
   detail screens (shared `EmailDocumentPanel`, wired into both
   `document-detail` and `order-detail`) opens an inline panel to type
   recipient(s) and send; with no SMTP it surfaces the 501 "email sending is not
